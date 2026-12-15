@@ -1,8 +1,10 @@
+from exceptions import NonExistentSongError
+
 class Song:
 
     """Clase que representa una canción."""
 
-    def __init__(self, id, title, duration, id_album, id_genre, audio_file, artists):
+    def __init__(self, id, title, duration, album, id_genre, audio_file, artists):
         """Constructor de la clase Song."""
         self.__id = id
         self.title = title
@@ -11,7 +13,9 @@ class Song:
         if duration <= 0:
             raise ValueError("La duración debe ser mayor a 0")
         self.__duration = duration
-        self.__id_album = id_album
+        if isinstance(album, Album) == False:
+            raise TypeError("El Album no es clase Album")
+        self.__album = album
         self.__audio_file = audio_file
         self.__artists = artists
         self.__id_genre = id_genre
@@ -39,7 +43,7 @@ class Song:
 
     @property
     def album(self):
-        return self.__id_album
+        return self.__album
 
     @property
     def genre(self):
@@ -360,6 +364,82 @@ class History:
     def played_at(self):
         return self.__played_at
 
+
+
+class SongList:
+
+    """Clase que representa la lista completa de canciones que hay en catálogo."""
+
+    def __init__(self):
+        """Constructor de la clase SongList."""
+        self.__songs = []
+
+    def add_song(self, new_song):
+        """Método para añadir canciones al catálogo."""
+        if isinstance(new_song, Song) == False:
+            raise TypeError("El elemento a añadir debe ser una canción.")
+        for song in self.__songs:
+            if song.id == new_song.id:
+                raise ValueError("La canción no puede estar repetida.")
+        self.__songs.append(new_song)
+
+    def remove_song(self, song_to_remove):
+        """Método para eliminar canciones del catálogo."""
+        if isinstance(song_to_remove, Song) == False:
+            raise TypeError("El elemento a eliminar debe ser una canción.")
+        for song in self.__songs:
+            if song.id == song_to_remove.id:
+                self.__songs.remove(song)
+                return "Canción eliminada con éxito."
+        raise NonExistentSongError("No se ha encontrado la canción a eliminar.")
+
+    def search_song_title(self, search):
+        """Método para buscar una canción por su nombre."""
+        result = []
+        for song in self.__songs:
+            if search.lower() in song.title.lower():
+                result.append(song)
+        return result
+
+    def search_song_artist(self, search):
+        """Método para buscar una canción por los artistas que la poseen."""
+        result = []
+        for song in self.__songs:
+            for artist in song.artists:
+                if search.lower() in artist.name.lower():
+                    result.append(song)
+                    break
+        return result
+
+    def search_song_album(self, search):
+        """Método para buscar canciones por su álbum."""
+        result = []
+        for song in self.__songs:
+            if search.lower() in song.album.title.lower():
+                result.append(song)
+        return result
+
+    def sort_songs_title(self):
+        """Método para ordenar el catálogo de canciones por nombre."""
+        return sorted(self.__songs, key=lambda song:song.title)
+
+    def sort_songs_title_reverse(self):
+            """Método para ordenar el catálogo de canciones por nombre de forma descendente."""
+            return sorted(self.__songs, key=lambda song:song.title, reverse = True)
+
+    def sort_songs_duration(self):
+        """Método para ordenar el catálogo de canciones por duración."""
+        return sorted(self.__songs, key = lambda song:song.duration)
+
+    def sort_songs_duration_reverse(self):
+            """Método para ordenar el catálogo de canciones por duración de forma descendente."""
+            return sorted(self.__songs, key = lambda song:song.duration, reverse = True)
+        
+
+    
+
+
+    
 
         
 
