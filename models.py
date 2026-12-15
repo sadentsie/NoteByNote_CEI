@@ -1,0 +1,369 @@
+class Song:
+
+    """Clase que representa una canción."""
+
+    def __init__(self, id, title, duration, id_album, id_genre, audio_file, artists):
+        """Constructor de la clase Song."""
+        self.__id = id
+        self.title = title
+        if isinstance(duration, int) == False:
+            raise TypeError("La duración debe ser un número entero")
+        if duration <= 0:
+            raise ValueError("La duración debe ser mayor a 0")
+        self.__duration = duration
+        self.__id_album = id_album
+        self.__audio_file = audio_file
+        self.__artists = artists
+        self.__id_genre = id_genre
+
+    """Métodos getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property
+    def title(self):
+        return self.__title
+
+    @property
+    def duration(self):
+        return self.__duration
+
+    @property
+    def audio_file(self):
+        return self.__audio_file
+
+    @property
+    def artists(self):
+        return self.__artists
+
+    @property
+    def album(self):
+        return self.__id_album
+
+    @property
+    def genre(self):
+        return self.__id_genre
+    
+    """Métodos setters."""
+    @title.setter
+    def title(self, new_title):
+        if new_title.strip() == "":
+            raise ValueError("El nuevo título no puede estar vacío")
+        self.__title = new_title
+
+class Artist:
+
+    """Clase que representa un artista dentro de la plataforma."""
+
+    def __init__(self, id, name, bio, image):
+        """Constructor de la clase Artist."""
+        self.__id = id
+        self.name = name
+        self.bio = bio
+        self.image = image
+
+    """Métodos getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property
+    def name(self):
+        return self.__name
+
+    @property
+    def bio(self):
+        return self.__bio
+
+    @property
+    def image(self):
+        return self.__image
+
+
+    """Métodos setters."""
+    @name.setter
+    def name(self, new_name):
+        if new_name.strip() == "":
+            raise ValueError("El nombre del artista no puede estar vacío")
+        self.__name = new_name
+
+    @bio.setter
+    def bio(self, new_bio):
+        self.__bio = new_bio
+
+    @image.setter
+    def image(self, new_image):
+        self.__image = new_image
+
+
+class Album:
+
+    """Clase que representa los álbumes de cada artista"""
+
+    def __init__(self, id, title, release_date, id_artist, cover):
+        """Constructor de la clase Album."""
+        self.__id = id
+        self.title = title
+        self.__release_date = release_date
+        self.__id_artist = id_artist
+        self.cover = cover
+
+
+    """Métodos getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property 
+    def title(self):
+        return self.__title
+
+    @property
+    def release_date(self):
+        return self.__release_date
+
+    @property 
+    def artist(self):
+        return self.__id_artist
+
+    @property
+    def cover(self):
+        return self.__cover
+    
+    """Métodos setters."""
+    @title.setter
+    def title(self, new_title):
+        if new_title.strip() == "":
+            raise ValueError("El título no puede quedar vacío")
+        self.__title = new_title
+
+    @cover.setter
+    def cover(self, new_cover):
+        self.__cover = new_cover
+
+
+class Genre:
+
+    """Clase que representa los géneros musicales."""
+
+    def __init__(self, id, name):
+        """Constructor de la clase Genre."""
+        self.__id = id
+        if name.strip() == "":
+            raise ValueError("El nombre del género no puede estar vacío")
+        self.__name = name
+
+    """Métodos getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property
+    def name(self):
+        return self.__name
+
+
+class Profile:
+
+    """Clase que representa a un usuario de la plataforma."""
+
+    def __init__(self, id, username, name, surname, email, password, created_at):
+        """Constructor de la clase Profile."""
+        self.__id = id
+        self.username = username
+        if name.strip() == "":
+            raise ValueError("El nombre no puede quedar vacío.")
+        self.__name = name
+        if surname.strip() == "":
+            raise ValueError("El apellido no puede quedar vacío.")
+        self.__surname = surname
+        if email.strip() == "":
+            raise ValueError("El correo electrónico no puede estar vacío.")
+        self.__email = email
+        self.password = password
+        self.__created_at = created_at
+
+    """Métodos Getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property
+    def username(self):
+        return self.__username
+
+    @property
+    def name(self):
+        return self.__name
+
+    @property
+    def surname(self):
+        return self.__surname
+
+    @property
+    def email(self):
+        return self.__email
+
+    @property
+    def password(self):
+        return self.__password
+
+    @property
+    def created_at(self):
+        return self.__created_at
+    
+    """Métodos setters."""
+    @username.setter
+    def username(self, new_username):
+        if new_username.strip() == "":
+            raise ValueError("El nuevo nombre no puede quedar vacío.")
+        self.__username = new_username
+
+
+    @password.setter
+    def password(self, new_password):
+        if new_password.strip() == "":
+            raise ValueError("La nueva contraseña no puede quedar vacía.")
+        self.__password = new_password
+
+
+
+class Follows:
+
+    """Clase que representa la relación entre un usuario y los artistas que sigue."""
+
+    def __init__(self, id, id_user, id_artist):
+        """Constructor de la clase Follows."""
+        self.__id = id
+        self.__id_user = id_user
+        self.__id_artist = id_artist
+
+    """Métodos getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property
+    def user(self):
+        return self.__id_user
+
+    @property
+    def artist(self):
+        return self.__id_artist
+
+
+
+class Playlist:
+
+    """Clase que representa una lista de reproducción."""
+
+    def __init__(self, id, name, created_at, id_user):
+        """Constructor de la clase Playlist."""
+        self.__id = id
+        self.name = name
+        self.__created_at = created_at
+        self.__id_user = id_user
+
+
+    """Métodos getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property
+    def name(self):
+        return self.__name
+
+    @property
+    def created_at(self):
+        return self.__created_at
+
+    @property
+    def user(self):
+        return self.__id_user
+    
+    """Método setter para el nombre de la Playlist."""
+    @name.setter
+    def name(self, new_name):
+        if new_name.strip() == "":
+            raise ValueError("El nuevo nombre no puede estar vacío.")
+        self.__name = new_name
+
+
+class PlaylistSong:
+
+    """Clase que representa la relación entre una playlist y las canciones que contiene."""
+
+    def __init__(self, id, id_song, position, id_playlist):
+        """Constructor de la clase PlaylistSong."""
+        self.__id = id
+        self.__id_song = id_song
+        self.position = position
+        self.__id_playlist = id_playlist
+
+
+    """Métodos Getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property
+    def song(self):
+        return self.__id_song
+
+    @property
+    def position(self):
+        return self.__position
+
+    @property
+    def playlist(self):
+        return self.__id_playlist
+    
+    """Método setter para la posición de una canción dentro de la Playlist."""
+    @position.setter
+    def position(self, new_position):
+        if isinstance(new_position, int) == False:
+            raise TypeError("La posición debe ser un número entero.")
+        if new_position < 1:
+            raise ValueError("La posición no puede ser menor a 1.")
+        self.__position = new_position
+
+
+
+class History:
+
+    """Clase que representa el historial de escucha de un usuario."""
+
+    def __init__(self, id, id_user, id_song, played_at):
+        """Constructor de la clase History."""
+        self.__id = id
+        self.__id_user = id_user
+        self.__id_song = id_song
+        self.__played_at = played_at
+
+
+    """Métodos getters."""
+    @property
+    def id(self):
+        return self.__id
+
+    @property
+    def user(self):
+        return self.__id_user
+
+    @property
+    def song(self):
+        return self.__id_song
+
+    @property
+    def played_at(self):
+        return self.__played_at
+
+
+        
+
+        
+
+    
+        
