@@ -1,4 +1,5 @@
-from exceptions import NonExistentSongError
+from exceptions import NonExistentSongError, EmptyListError, RepeatedUserError, NonExistentUserError
+import re
 
 class Song:
 
@@ -17,6 +18,13 @@ class Song:
             raise TypeError("El Album no es clase Album")
         self.__album = album
         self.__audio_file = audio_file
+        if isinstance(artists, list) == False:
+            raise TypeError("La lista debe ser de objetos Artista.")
+        if len(artists) == 0:
+            raise EmptyListError("La lista de Artistas de la canción no puede estar vacía.")
+        for artist in artists:
+            if isinstance(artist, Artist) == False:
+                raise TypeError("Todos los objetos dentro de la lista deben ser Artists.")
         self.__artists = artists
         self.__id_genre = id_genre
 
@@ -184,6 +192,9 @@ class Profile:
         self.__surname = surname
         if email.strip() == "":
             raise ValueError("El correo electrónico no puede estar vacío.")
+        if re.fullmatch(r"[a-zA-Z0-9._]+@[a-zA-Z0-9]+\.[a-zA-Z]+", email) is None:
+            """Módulo regex para comprobar el formato del email (xxx@xxx.xxx)"""
+            raise ValueError("El formato de correo electrónico es incorrecto.")
         self.__email = email
         self.password = password
         self.__created_at = created_at
@@ -434,7 +445,65 @@ class SongList:
     def sort_songs_duration_reverse(self):
             """Método para ordenar el catálogo de canciones por duración de forma descendente."""
             return sorted(self.__songs, key = lambda song:song.duration, reverse = True)
-        
+
+    def sort_songs_album(self):
+        """Método para ordenar el catálogo de canciones por nombre del álbum."""
+        return sorted(self.__songs, key = lambda song:song.album.title)
+
+    def sort_songs_album_reverse(self):
+            """Método para ordenar el catálogo de canciones por nombre del álbum de forma descendente."""
+            return sorted(self.__songs, key = lambda song:song.album.title, reverse = True)
+
+    def sort_songs_artist(self):
+        """Método para ordenar el catálogo de canciones por nombre del artista principal."""
+        return sorted(self.__songs, key = lambda song:song.artists[0].name)
+
+    def sort_songs_artist_reverse(self):
+            """Método para ordenar el catálogo de canciones por nombre del artista principal de forma descendente."""
+            return sorted(self.__songs, key = lambda song:song.artists[0].name, reverse = True)
+
+
+
+
+class UserManagement:
+
+    """Clase que implementa los métodos para gestionar los usuarios."""
+
+    def __init__(self):
+        """Constructor de la clase UserManagement."""
+        self.__users = []
+
+
+    @property
+    def users(self):
+        return self.__users
+
+    def register_user(self, new_user):
+        """Método para incluir usuarios a la lista."""
+        if isinstance(new_user, Profile) == False:
+            raise TypeError("El elemento a introducir debe ser un usuario de clase Profile.")
+        for user in self.__users:
+            if user.id == new_user.id:
+                raise RepeatedUserError("El id del usuario no está disponible.")
+            if user.username.lower() == new_user.username.lower():
+                raise RepeatedUserError("El username no está disponible.")
+            if user.email.lower() == new_user.email.lower():
+                raise RepeatedUserError("El email no está disponible.")
+        self.__users.append(new_user)
+
+
+    def change_username(self, new_username, actual_user):
+        """Método para cambiar el nombre de usuario."""
+        if isinstance(actual_user, Profile) == False:
+            raise TypeError("El elemento introducido no es de clase Profile.")
+        if actual_user not in self.__users:
+            raise NonExistentUserError("El usuario no ha sido encontrado.")
+        for user in self.__users:
+            if user.id != actual_user.id:
+                if user.username.lower() == new_username.lower():
+                    raise RepeatedUserError("El username no está disponible.")
+        actual_user.username = new_username
+            
 
     
 
