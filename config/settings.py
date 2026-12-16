@@ -112,6 +112,10 @@ USE_I18N = True
 
 USE_TZ = True
 
+"""Rutas para que django acceda a los archivos multimedia"""
+MEDIA_ROOT = BASE_DIR/"media"
+MEDIA_URL = "/media/"
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/

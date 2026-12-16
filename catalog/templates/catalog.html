@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de NoteByNote</title>
+</head>
+<body>
+    <h1>Catálogo de canciones</h1>
+    {% for song in songs %}
+    <p><img src = "{{ song.id_album.cover.url }}" width = 150> {{ song.title }} - {{ song.id_album.title }} - {{ song.id_genre.name }} - 
+        {% for artist in song.artists.all %}
+        {{ artist.name }} 
+        {% endfor %} 
+        <audio src = "{{ song.audio_file.url }}" controls></audio></p>
+    {% endfor %}
+</body>
+</html>
