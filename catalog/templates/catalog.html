@@ -7,6 +7,7 @@
 </head>
 <body>
     <h1>Catálogo de canciones</h1>
+    <form method="GET"><input name = "search"><button type = "submit">Buscar</button></form>
     {% for song in songs %}
     <p><img src = "{{ song.id_album.cover.url }}" width = 150> {{ song.title }} - {{ song.id_album.title }} - {{ song.id_genre.name }} - 
         {% for artist in song.artists.all %}
