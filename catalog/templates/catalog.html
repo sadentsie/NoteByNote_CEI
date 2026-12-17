@@ -15,5 +15,6 @@
         {% endfor %} 
         <audio src = "{{ song.audio_file.url }}" controls></audio></p>
     {% endfor %}
+    <form method = "POST" action = "/logout_user/">{% csrf_token %} <button type ="submit">Cerrar Sesión</button></form>
 </body>
 </html>

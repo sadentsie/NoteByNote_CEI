@@ -18,12 +18,14 @@ from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from catalog.views import catalog, register
+from catalog.views import catalog, register, login_user, logout_user
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', catalog),
-    path('register/', register)
+    path('register/', register),
+    path('login_user/', login_user),
+    path('logout_user/', logout_user)
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
