@@ -8,6 +8,7 @@
 <body>
     <h1>Inicio de Sesión NoteByNote</h1>
     <form method = "POST">{% csrf_token %} {{ data.as_p }} <button type = "submit">¡Iniciar Sesión!</button></form>
-    
+    <h2>¿Todavía no tienes una cuenta?</h2>
+    <a href="/register/">¡Regístrate!</a>
 </body>
 </html>
