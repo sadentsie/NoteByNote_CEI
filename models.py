@@ -11,8 +11,6 @@ class Song:
         self.title = title
         if isinstance(duration, int) == False:
             raise TypeError("La duración debe ser un número entero")
-        if duration <= 0:
-            raise ValueError("La duración debe ser mayor a 0")
         self.__duration = duration
         if isinstance(album, Album) == False:
             raise TypeError("El Album no es clase Album")
@@ -63,6 +61,12 @@ class Song:
         if new_title.strip() == "":
             raise ValueError("El nuevo título no puede estar vacío")
         self.__title = new_title
+
+    """Métodos validadores."""
+    def validate_duration(self):
+        if self.__duration <= 0:
+                    raise ValueError("La duración debe ser mayor a 0")
+
 
 class Artist:
 

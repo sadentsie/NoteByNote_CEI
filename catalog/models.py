@@ -1,7 +1,16 @@
 from django.db import models
 import uuid
 from django.contrib.auth.models import AbstractUser
+from models import Song as SongCore
+from django.core.exceptions import ValidationError
 # Create your models here.
+
+def validate(n):
+     try:
+        SongCore.validate_duration(n)
+     except (TypeError, ValueError) as error:
+          raise ValidationError("La duración no es válida.")
+
 class Profile(AbstractUser):
 
     """Crea la clase del usuario."""
@@ -59,7 +68,7 @@ class Song(models.Model):
     """Implementa la clase para las canciones."""
     id = models.UUIDField(primary_key=True, editable=False, default=uuid.uuid4)
     title = models.CharField(max_length=150)
-    duration = models.PositiveIntegerField()
+    duration = models.PositiveIntegerField(validators = [validate])
     id_album = models.ForeignKey(Album, on_delete=models.CASCADE)
     id_genre = models.ForeignKey(Genre, on_delete=models.CASCADE)
     audio_file = models.FileField(upload_to="songs/")
@@ -107,3 +116,8 @@ class History(models.Model):
     id_user = models.ForeignKey(Profile, on_delete=models.CASCADE)
     id_song = models.ForeignKey(Song, on_delete=models.CASCADE)
     played_at = models.DateTimeField(auto_now_add=True)
+
+
+
+
+     
