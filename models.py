@@ -9,8 +9,7 @@ class Song:
         """Constructor de la clase Song."""
         self.__id = id
         self.title = title
-        if isinstance(duration, int) == False:
-            raise TypeError("La duración debe ser un número entero")
+        self.validate_duration(duration)
         self.__duration = duration
         if isinstance(album, Album) == False:
             raise TypeError("El Album no es clase Album")
@@ -58,14 +57,23 @@ class Song:
     """Métodos setters."""
     @title.setter
     def title(self, new_title):
-        if new_title.strip() == "":
-            raise ValueError("El nuevo título no puede estar vacío")
+        self.validate_title(new_title)
         self.__title = new_title
 
     """Métodos validadores."""
-    def validate_duration(self):
-        if self.__duration <= 0:
-                    raise ValueError("La duración debe ser mayor a 0")
+    @staticmethod
+    def validate_duration(duration):
+        if isinstance(duration, int) == False:
+            raise TypeError("La duración debe ser un entero.")
+        if duration <= 0:
+            raise ValueError("La duración debe ser mayor a 0")
+
+    @staticmethod
+    def validate_title(title):
+        if isinstance(title, str) == False:
+            raise TypeError("El título debe ser texto.")
+        if title.strip() == "":
+            raise ValueError("El título no puede estar vacío.")
 
 
 class Artist:
@@ -100,8 +108,7 @@ class Artist:
     """Métodos setters."""
     @name.setter
     def name(self, new_name):
-        if new_name.strip() == "":
-            raise ValueError("El nombre del artista no puede estar vacío")
+        self.validate_name(new_name)
         self.__name = new_name
 
     @bio.setter
@@ -111,6 +118,14 @@ class Artist:
     @image.setter
     def image(self, new_image):
         self.__image = new_image
+
+    """Métodos validadores."""
+    @staticmethod
+    def validate_name(name):
+        if isinstance(name, str) == False:
+            raise TypeError("El nombre del artista debe ser texto.")
+        if name.strip() == "":
+            raise ValueError("El nombre del artista no puede estar vacío.")
 
 
 class Album:
@@ -150,13 +165,20 @@ class Album:
     """Métodos setters."""
     @title.setter
     def title(self, new_title):
-        if new_title.strip() == "":
-            raise ValueError("El título no puede quedar vacío")
+        self.validate_title(new_title)
         self.__title = new_title
 
     @cover.setter
     def cover(self, new_cover):
         self.__cover = new_cover
+
+    """Métodos validadores."""
+    @staticmethod
+    def validate_title(title):
+        if isinstance(title, str) == False:
+            raise TypeError("El título debe ser texto.")
+        if title.strip() == "":
+            raise ValueError("El título no puede estar vacío.")
 
 
 class Genre:
@@ -166,8 +188,7 @@ class Genre:
     def __init__(self, id, name):
         """Constructor de la clase Genre."""
         self.__id = id
-        if name.strip() == "":
-            raise ValueError("El nombre del género no puede estar vacío")
+        self.validate_name(name)
         self.__name = name
 
     """Métodos getters."""
@@ -178,6 +199,14 @@ class Genre:
     @property
     def name(self):
         return self.__name
+
+    """Métodos validadores."""
+    @staticmethod
+    def validate_name(name):
+            if isinstance(name, str) == False:
+                raise TypeError("El nombre del género debe ser texto.")
+            if name.strip() == "":
+                raise ValueError("El nombre del género no puede estar vacío.")
 
 
 class Profile:
@@ -305,9 +334,16 @@ class Playlist:
     """Método setter para el nombre de la Playlist."""
     @name.setter
     def name(self, new_name):
-        if new_name.strip() == "":
-            raise ValueError("El nuevo nombre no puede estar vacío.")
+        self.validate_name(new_name)
         self.__name = new_name
+
+    """Métodos validadores."""
+    @staticmethod
+    def validate_name(name):
+        if isinstance(name, str) == False:
+            raise TypeError("El nombre de la playlist debe ser texto.")
+        if name.strip() == "":
+            raise ValueError("El nombre de la playlist no puede estar vacío.")
 
 
 class PlaylistSong:
@@ -342,11 +378,16 @@ class PlaylistSong:
     """Método setter para la posición de una canción dentro de la Playlist."""
     @position.setter
     def position(self, new_position):
-        if isinstance(new_position, int) == False:
-            raise TypeError("La posición debe ser un número entero.")
-        if new_position < 1:
-            raise ValueError("La posición no puede ser menor a 1.")
+        self.validate_position(new_position)
         self.__position = new_position
+
+    """Método validador."""
+    @staticmethod
+    def validate_position(position):
+        if isinstance(position, int) == False:
+            raise TypeError("La posición debe ser un número entero.")
+        if position < 1:
+            raise ValueError("La posición debe ser mayor que 0.")
 
 
 
