@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis playlists</title>
+</head>
+<body>
+    <h1>Aquí tienes tus listas de reproducción.</h1>
+    {% for playlist in data %}
+    <a href ="/playlist_detail/{{playlist.id}}/">{{ playlist.name }}</a>
+     <form method = 'POST' action = '/delete_playlist/{{playlist.id}}/'> {% csrf_token %}
+            <button type = "submit">Eliminar Playlist</button>
+         </form>
+    {% endfor %}
+    <a href="/create_playlist/">Crea otra playlist</a>
+    <a href ="/">Volver al catálogo</a>
+</body>
+</html>

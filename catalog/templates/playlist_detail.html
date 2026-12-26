@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contenido de tu playlist</title>
+</head>
+<body>
+    <h1>Contenido de tu Playlist {{ playlist.name }}</h1>
+    {% for song in content %}
+    <div class = cancion>
+    <img src = "{{ song.id_song.id_album.cover.url }}" width = 150> 
+        <div class = informacion>
+        <h3>{{ song.id_song.title }}</h3> <p> {{ song.id_song.id_album.title }} - {{ song.id_song.id_genre.name }} </p>
+        
+        <p>{% for artist in song.id_song.artists.all %}
+        {{ artist.name }} 
+        {% endfor %}</p>
+         <audio src = "{{ song.id_song.audio_file.url }}" controls></audio></div></div>
+         <form method = 'POST' action = '/remove_song_from_playlist/{{song.id}}/'> {% csrf_token %}
+            <button type = "submit">Eliminar canción</button>
+         </form>
+        {% endfor %}
+        <a href = "/my_playlists/">Volver</a>
+</body>
+</html>

@@ -1,7 +1,19 @@
 from django.contrib.auth.forms import UserCreationForm
-from .models import Profile
+from .models import Profile, Playlist, PlaylistSong
+from django.forms import ModelForm
 
 class RegisterForm(UserCreationForm):
     class Meta:
         model = Profile
         fields = ["username", "first_name", "last_name", "email"] 
+
+class PlaylistForm(ModelForm):
+    class Meta:
+        model = Playlist
+        fields = ["name"]
+
+class PlaylistSongForm(ModelForm):
+    class Meta:
+        model = PlaylistSong
+        fields = ["id_playlist"]
+       

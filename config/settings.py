@@ -123,6 +123,10 @@ MEDIA_URL = "/media/"
 STATIC_URL = 'static/'
 LOGIN_URL = '/login_user/'
 
+STATICFILES_DIRS = [
+    BASE_DIR / 'catalog' / 'css',
+]
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration

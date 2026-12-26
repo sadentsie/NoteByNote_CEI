@@ -3,18 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel = "stylesheet" href = "static/catalog.css">
     <title>Catálogo de NoteByNote</title>
 </head>
 <body>
     <h1>Catálogo de canciones</h1>
+    <p>{% for message in messages %}
+    {{ message }}
+    {% endfor %}</p>
     <form method="GET"><input name = "search"><button type = "submit">Buscar</button></form>
     {% for song in songs %}
-    <p><img src = "{{ song.id_album.cover.url }}" width = 150> {{ song.title }} - {{ song.id_album.title }} - {{ song.id_genre.name }} - 
-        {% for artist in song.artists.all %}
+    <div class = cancion>
+    <p><img src = "{{ song.id_album.cover.url }}" width = 150> 
+        <div class = informacion>
+        <h3>{{ song.title }}</h3> <p> {{ song.id_album.title }} - {{ song.id_genre.name }} </p>
+        
+        <p>{% for artist in song.artists.all %}
         {{ artist.name }} 
         {% endfor %} 
+        <button class = "add_to_playlist" type ="button" 
+        onclick="document.getElementById('playlist-form').action = '/add_song_to_playlist/{{song.id}}/';
+        document.getElementById('playlists-dialog').showModal()">Añadir a Playlist</button></p> </div>
         <audio src = "{{ song.audio_file.url }}" controls></audio></p>
+    </div>
     {% endfor %}
+    <dialog id = "playlists-dialog"><h2>Añadir a Playlist</h2>
+        <form method = 'POST' id="playlist-form">{% csrf_token %} {{playlists.as_p}}<button type="submit">Añadir</button></form>
+        <button type="button" onclick="document.getElementById('playlists-dialog').close()">Cerrar</button></dialog>
+    <div class = botones>
     <form method = "POST" action = "/logout_user/">{% csrf_token %} <button type ="submit">Cerrar Sesión</button></form>
+    <a href="/my_playlists/" class = boton>Ver mis playlists</a>
+    </div>
 </body>
 </html>

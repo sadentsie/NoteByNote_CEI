@@ -6,3 +6,5 @@ class RepeatedUserError(Exception):
     pass
 class NonExistentUserError(Exception):
     pass
+class RepeteatedSongError(Exception):
+    pass

@@ -18,14 +18,20 @@ from django.contrib import admin
 from django.urls import path
 from django.conf import settings
 from django.conf.urls.static import static
-from catalog.views import catalog, register, login_user, logout_user
+from catalog.views import catalog, register, login_user, logout_user, create_playlist, show_playlist, add_song_to_playlist, playlist_detail, remove_song_from_playlist, delete_playlist
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', catalog),
     path('register/', register),
     path('login_user/', login_user),
-    path('logout_user/', logout_user)
+    path('logout_user/', logout_user),
+    path('create_playlist/', create_playlist),
+    path('my_playlists/', show_playlist),
+    path('add_song_to_playlist/<uuid:song_id>/', add_song_to_playlist),
+    path('playlist_detail/<uuid:playlist_id>/', playlist_detail),
+    path('remove_song_from_playlist/<uuid:playlist_song_id>/', remove_song_from_playlist),
+    path('delete_playlist/<uuid:playlist_id>/', delete_playlist)
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root = settings.MEDIA_ROOT)
