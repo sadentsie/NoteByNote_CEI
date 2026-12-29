@@ -1,15 +1,14 @@
 *{
-    font-family: Verdana, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
 
 body {
-    background-color: #4a4a4a;
+    background-color: #151313;
     color: white;
+    margin: 0;
+    padding: 30px;
     
-}
-a:visited {
-    color:white;
 }
 img {
     width: 50px;
@@ -21,19 +20,20 @@ img {
 }
 audio{
     vertical-align: middle;
+    color-scheme: dark;
 }
 .cancion{
     display: flex;
     align-items: center;
-    background-color: #383838;
-    padding: 15px;
+    background-color: #292323;
+    padding: 12px 15px;
     margin-bottom: 12px;
     border-radius: 10px;
     gap: 15px;
     transition: background-color 0.3s;
 }
 .cancion:hover{
-    background-color: #585858;
+    background-color: #382c2c;
 }
 .cancion img {
     width: 70px;
@@ -64,9 +64,9 @@ button, .boton {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #626262;
-    color: white;
-    font-family: Verdana, sans-serif;
+    background-color: #e65b65;
+    color: 151313;
+    font-family: inherit;
     font-size: 14px;
     font-weight: normal;
     text-decoration: none;
@@ -80,10 +80,218 @@ button, .boton {
 }
 
 button:hover, .boton:hover {
-    background-color: #777777;
-    color: white;
+    background-color: #f47780;
+    color: 151313;
 }
 
 .boton:visited {
+    color: 151313;
+}
+
+input[name="search"] {
+    background-color: #292323;
     color: white;
+    border: 1px solid #514444;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+    width: 300px;
+    margin-right: 8px;
+    margin-bottom: 20px;
+}
+
+input[name="search"]:focus {
+    outline: none;
+    border-color: #e65b65;
+}
+
+.informacion h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.add_to_playlist {
+    background-color: transparent;
+    color: #e65b65;
+    border: 1px solid #e65b65;
+    font-size: 12px;
+    padding: 4px 10px;
+    margin-left: 10px;
+}
+
+.add_to_playlist:hover {
+    background-color: #e65b65;
+    color: #151313;
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #382c2c;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #e65b65;
+    font-size: 32px;
+    margin: 0;
+}
+
+header .botones {
+    margin-bottom: 0;
+}
+a.boton,
+a.boton:link,
+a.boton:visited,
+a.boton:hover,
+a.boton:active {
+    color: #151313;
+}
+
+dialog {
+    background-color: #292323;
+    color: white;
+    border: 1px solid #514444;
+    border-radius: 15px;
+    padding: 25px;
+    min-width: 300px;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+dialog h2 {
+    margin-top: 0;
+    color: #e65b65;
+}
+dialog select {
+    background-color: #151313;
+    color: white;
+    border: 1px solid #514444;
+    border-radius: 8px;
+    padding: 10px;
+    width: 100%;
+    font-size: 14px;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+
+dialog select:focus {
+    outline: none;
+    border-color: #e65b65;
+}
+dialog form {
+    display: inline;
+}
+
+dialog form p {
+    margin-bottom: 20px;
+}
+
+dialog > button {
+    margin-left: 8px;
+    background-color: transparent;
+    border: 1px solid #e65b65;
+    color: #e65b65;
+}
+
+dialog > button:hover {
+    background-color: #e65b65;
+    color: #151313;
+}
+.playlist {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #292323;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+}
+
+.playlist a {
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.playlist:hover {
+    background-color: #382c2c;
+}
+.eliminar_cancion {
+    background-color: transparent;
+    border: 1px solid #e65b65;
+    color: #e65b65;
+    padding: 8px 12px;
+}
+
+.eliminar_cancion:hover {
+    background-color: #382c2c;
+    color: #f47780;
+}
+.contenedor_formulario {
+    background-color: #292323;
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #514444;
+}
+
+.contenedor_formulario h1 {
+    text-align: center;
+    color: #e65b65;
+}
+.contenedor_formulario input {
+    display: block;
+    width: 100%;
+    background-color: #151313;
+    color: white;
+    border: 1px solid #514444;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 14px;
+    box-sizing: border-box;
+    margin-top: 8px;
+}
+
+.contenedor_formulario input:focus {
+    outline: none;
+    border-color: #e65b65;
+}
+.contenedor_formulario button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.contenedor_formulario a {
+    display: block;
+    text-align: center;
+    color: #bdb5b5;
+    text-decoration: none;
+    margin-top: 20px;
+}
+
+.contenedor_formulario a:hover {
+    color: #e65b65;
+}
+.texto_secundario {
+    text-align: center;
+    font-size: 14px;
+    color: #bdb5b5;
+    margin-top: 25px;
+}
+.contenedor_formulario .helptext,
+.contenedor_formulario ul {
+    font-size: 12px;
+    color: #bdb5b5;
+    line-height: 1.5;
+}
+
+.contenedor_formulario .helptext {
+    display: block;
+    margin-top: 6px;
 }

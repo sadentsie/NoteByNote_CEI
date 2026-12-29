@@ -7,11 +7,18 @@
     <title>Catálogo de NoteByNote</title>
 </head>
 <body>
-    <h1>Catálogo de canciones</h1>
+    <header>
+    <h1>NoteByNote</h1>
+    <h2>Catálogo de canciones</h2>
+    <div class = botones>
+    <form method = "POST" action = "/logout_user/">{% csrf_token %} <button type ="submit">Cerrar Sesión</button></form>
+    <a href="/my_playlists/" class = boton>Ver mis playlists</a>
+    </div>
+    </header>
     <p>{% for message in messages %}
     {{ message }}
     {% endfor %}</p>
-    <form method="GET"><input name = "search"><button type = "submit">Buscar</button></form>
+    <form method="GET"><input name = "search" placeholder="Busca aquí tus canciones favoritas"><button type = "submit">Buscar</button></form>
     {% for song in songs %}
     <div class = cancion>
     <p><img src = "{{ song.id_album.cover.url }}" width = 150> 
@@ -30,9 +37,6 @@
     <dialog id = "playlists-dialog"><h2>Añadir a Playlist</h2>
         <form method = 'POST' id="playlist-form">{% csrf_token %} {{playlists.as_p}}<button type="submit">Añadir</button></form>
         <button type="button" onclick="document.getElementById('playlists-dialog').close()">Cerrar</button></dialog>
-    <div class = botones>
-    <form method = "POST" action = "/logout_user/">{% csrf_token %} <button type ="submit">Cerrar Sesión</button></form>
-    <a href="/my_playlists/" class = boton>Ver mis playlists</a>
-    </div>
+    
 </body>
 </html>

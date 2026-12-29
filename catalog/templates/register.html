@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}  <link rel="stylesheet" href="{% static 'catalog.css' %}">
     <title>Página de Registro</title>
 </head>
 <body>
+    <div class = "contenedor_formulario">
     <h1>Página de Registro NoteByNote</h1>
     <form method = "POST"> {% csrf_token %} {{ registro.as_p }} <button type = "submit">¡Registrarse!</button></form>
     <h2>¿Ya tienes una cuenta?</h2>
     <a href ="/login_user/">¡Inicia sesión!</a>
+    </div>
 </body>
 </html>

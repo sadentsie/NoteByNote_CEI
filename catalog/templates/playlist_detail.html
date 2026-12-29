@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %} <link rel="stylesheet" href="{% static 'catalog.css' %}">
     <title>Contenido de tu playlist</title>
 </head>
 <body>
@@ -16,9 +17,10 @@
         <p>{% for artist in song.id_song.artists.all %}
         {{ artist.name }} 
         {% endfor %}</p>
-         <audio src = "{{ song.id_song.audio_file.url }}" controls></audio></div></div>
-         <form method = 'POST' action = '/remove_song_from_playlist/{{song.id}}/'> {% csrf_token %}
-            <button type = "submit">Eliminar canción</button>
+         
+           <form method = 'POST' action = '/remove_song_from_playlist/{{song.id}}/'> {% csrf_token %}
+        <button type = "submit" class = "eliminar_cancion">❌</button></div><audio src = "{{ song.id_song.audio_file.url }}" controls></audio></div>
+       
          </form>
         {% endfor %}
         <a href = "/my_playlists/">Volver</a>
