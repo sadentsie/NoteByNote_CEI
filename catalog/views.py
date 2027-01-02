@@ -8,6 +8,9 @@ from django.views.decorators.http import require_POST
 from exceptions import RepeteatedSongError
 from django.db.models import Max
 from django.contrib import messages
+import logging
+
+logger = logging.getLogger("catalog")
 
 
 @login_required
@@ -28,6 +31,7 @@ def register(request):
         reg = RegisterForm(request.POST)
         if reg.is_valid():
             reg.save()
+            logger.info("El usuario se ha registrado correctamente.")
             return redirect("/")
     return render(request, "register.html", context = {"registro": reg})
 
@@ -39,12 +43,16 @@ def login_user(request):
         if log.is_valid():
             user = log.get_user()
             login(request, user)
+            logger.info("Se ha iniciado sesión.")
             return redirect("/")
+        logger.warning("Las credenciales no eran correctas.")
     return render(request, "login.html", context = {"data": log})
+    
 
 @require_POST
 def logout_user(request):
     logout(request)
+    logger.info("Sesión cerrada correctamente.")
     return redirect("/login_user/")
 
 @login_required
@@ -57,6 +65,7 @@ def create_playlist(request):
             playlist = form.save(commit= False)
             playlist.id_user = request.user
             playlist.save()
+            logger.info("Playlist creada correctamente.")
             return redirect("/")
     return render(request, "create_playlist.html", context = {"form": form})
 
@@ -78,6 +87,7 @@ def add_song_to_playlist(request, song_id):
             playlist_song.id_song = song
             try:
                 if PlaylistSong.objects.filter(id_song = song, id_playlist = playlist_song.id_playlist).exists():
+                    logger.warning("La canción está repetida, no se puede añadir.")
                     raise RepeteatedSongError("La canción ya está en la playlist.")
             except RepeteatedSongError as error:
                 messages.error(request, str(error))
@@ -89,9 +99,10 @@ def add_song_to_playlist(request, song_id):
                 else:
                     playlist_song.position = position_max["position__max"] + 1
                 playlist_song.save()
+                logger.info("Canción añadida correctamente.")
                 messages.success(request, str("La canción se ha añadido correctamente."))
                 return redirect("/")
-    return render(request, "/",context = {"data": form, "song": song})
+    return redirect("/")
 
 @login_required
 def playlist_detail(request, playlist_id):
@@ -105,6 +116,7 @@ def remove_song_from_playlist(request, playlist_song_id):
     object = get_object_or_404(PlaylistSong, id = playlist_song_id, id_playlist__id_user = request.user)
     object_id = object.id_playlist.id
     object.delete()
+    logger.info("Canción eliminada correctamente.")
     return redirect(f"/playlist_detail/{object_id}/")
 
 @login_required
@@ -112,6 +124,7 @@ def remove_song_from_playlist(request, playlist_song_id):
 def delete_playlist(request, playlist_id):
     playlist = get_object_or_404(Playlist, id = playlist_id, id_user = request.user)
     playlist.delete()
+    logger.info("Playlist eliminada correctamente.")
     return redirect("/my_playlists/")
 
 

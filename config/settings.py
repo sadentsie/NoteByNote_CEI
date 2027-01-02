@@ -139,3 +139,27 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+LOGGING = {"version": 1,
+           "disable_existing_loggers": False,
+           "formatters": {
+               "standard": {
+                   "format": "%(asctime)s - %(levelname)s - %(message)s"}},
+           "handlers": {
+               "file": {
+                   "class": "logging.FileHandler",
+                   "level": "INFO",
+                   "filename": BASE_DIR / "notebynote.log",
+                   "formatter": "standard",
+                   "encoding" : "utf-8",
+                   "mode": "a"
+               } 
+           },
+           "loggers": {
+               "catalog": {
+                   "handlers": ["file"],
+                   "level": "INFO",
+                   "propagate": False
+               }
+           }
+           }
